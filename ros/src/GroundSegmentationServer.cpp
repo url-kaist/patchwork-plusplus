@@ -42,6 +42,8 @@ patchwork::Params GroundSegmentationServer::loadPlusplusParamsFromROS() {
   params.max_range       = declare_parameter<double>("max_range", params.max_range);
   params.min_range       = declare_parameter<double>("min_range", params.min_range);
   params.uprightness_thr = declare_parameter<double>("uprightness_thr", params.uprightness_thr);
+  params.num_rings_of_interest =
+      declare_parameter<int>("num_rings_of_interest", params.num_rings_of_interest);
 
   params.verbose = get_parameter<bool>("verbose", params.verbose);
 

@@ -60,6 +60,8 @@ def generate_launch_description():
                 "min_range": 1.0,  # min_range of ground estimation area
                 "uprightness_thr": 0.101,
                 # threshold of uprightness using in Ground Likelihood Estimation(GLE). Please refer paper for more information about GLE.
+                "num_rings_of_interest": 4,
+                # number of near rings checked for elevation and flatness. 0 keeps slopes next to the robot as ground, but also accepts flat raised surfaces. With 0, raise uprightness_thr to about 0.5, or steep banks count as ground too.
                 "verbose": True,  # display verbose info
             },
             {"algorithm": algorithm},
