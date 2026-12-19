@@ -27,7 +27,8 @@ inline Eigen::MatrixX3f to_matrix(const std::vector<patchwork::PointXYZ>& pts) {
 
 namespace patchwork {
 
-PatchWork::PatchWork(const PatchworkParams& params) : params_(params) {}
+PatchWork::PatchWork(const PatchworkParams& params)
+    : params_(params), sensor_height_(params.sensor_height) {}
 
 void PatchWork::initialize() {
   regionwise_patches_.clear();
