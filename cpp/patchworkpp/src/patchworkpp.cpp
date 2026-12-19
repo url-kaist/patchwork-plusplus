@@ -374,8 +374,7 @@ void PatchWorkpp::update_elevation_thr(void) {
 
 void PatchWorkpp::update_flatness_thr(void) {
   for (int i = 0; i < params_.num_rings_of_interest; i++) {
-    if (update_flatness_[i].empty()) break;
-    if (update_flatness_[i].size() <= 1) break;
+    if (update_flatness_[i].size() <= 1) continue;
 
     double update_mean = 0.0, update_stdev = 0.0;
     calc_mean_stdev(update_flatness_[i], update_mean, update_stdev);
