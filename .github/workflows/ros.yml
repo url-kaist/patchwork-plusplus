@@ -18,3 +18,6 @@ jobs:
       - name: Run colcon
         run: source /opt/ros/${{ matrix.release }}/setup.bash && colcon build --event-handlers console_direct+
         shell: bash
+      - name: Run tests
+        run: source /opt/ros/${{ matrix.release }}/setup.bash && colcon test --event-handlers console_direct+ --return-code-on-test-failure
+        shell: bash

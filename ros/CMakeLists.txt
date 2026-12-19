@@ -51,4 +51,12 @@ rclcpp_components_register_node(gseg_component PLUGIN "patchworkpp_ros::GroundSe
 install(TARGETS gseg_component LIBRARY DESTINATION lib RUNTIME DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch rviz DESTINATION share/${PROJECT_NAME}/)
 
+if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_num_rings_of_interest tests/test_num_rings_of_interest.cpp
+    ENV ROS_DOMAIN_ID=87 ROS_LOCALHOST_ONLY=1 TIMEOUT 180)
+  target_include_directories(test_num_rings_of_interest PRIVATE src)
+  target_link_libraries(test_num_rings_of_interest gseg_component)
+endif()
+
 ament_package()
