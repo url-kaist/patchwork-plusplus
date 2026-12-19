@@ -234,7 +234,10 @@ void PatchWorkpp::estimateGround(Eigen::MatrixXf cloud_in) {
 
       clock_t t_bef_gle = clock();
       for (int sector_idx = 0; sector_idx < num_sectors; ++sector_idx) {
-        if (zone[ring_idx][sector_idx].size() < params_.num_min_pts) {
+        // An empty patch has no plane: without this check, num_min_pts = 0 would
+        // reuse the plane of the previous patch and store it in the adaptive statistics.
+        if (zone[ring_idx][sector_idx].empty() ||
+            zone[ring_idx][sector_idx].size() < params_.num_min_pts) {
           addCloud(cloud_nonground_, zone[ring_idx][sector_idx]);
           continue;
         }
